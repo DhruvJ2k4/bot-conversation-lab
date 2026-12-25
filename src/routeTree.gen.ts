@@ -28,7 +28,7 @@ import { Route as AuthenticatedPromptsIdRouteImport } from './routes/_authentica
 import { Route as AuthenticatedPersonasIdRouteImport } from './routes/_authenticated.personas.$id'
 import { Route as AuthenticatedLeadPromptsIdRouteImport } from './routes/_authenticated.lead-prompts.$id'
 import { Route as AuthenticatedJudgePromptsIdRouteImport } from './routes/_authenticated.judge-prompts.$id'
-import { Route as AuthenticatedRunsIdConversationsConvIdRouteImport } from './routes/_authenticated.runs.$id.conversations.$convId'
+import { Route as AuthenticatedRunsIdConversationsConvIdRouteImport } from './routes/_authenticated.runs.$id_.conversations.$convId'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -136,9 +136,9 @@ const AuthenticatedJudgePromptsIdRoute =
   } as any)
 const AuthenticatedRunsIdConversationsConvIdRoute =
   AuthenticatedRunsIdConversationsConvIdRouteImport.update({
-    id: '/conversations/$convId',
-    path: '/conversations/$convId',
-    getParentRoute: () => AuthenticatedRunsIdRoute,
+    id: '/runs/$id_/conversations/$convId',
+    path: '/runs/$id/conversations/$convId',
+    getParentRoute: () => AuthenticatedRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -149,7 +149,7 @@ export interface FileRoutesByFullPath {
   '/lead-prompts/$id': typeof AuthenticatedLeadPromptsIdRoute
   '/personas/$id': typeof AuthenticatedPersonasIdRoute
   '/prompts/$id': typeof AuthenticatedPromptsIdRoute
-  '/runs/$id': typeof AuthenticatedRunsIdRouteWithChildren
+  '/runs/$id': typeof AuthenticatedRunsIdRoute
   '/runs/new': typeof AuthenticatedRunsNewRoute
   '/seed-conversations/$id': typeof AuthenticatedSeedConversationsIdRoute
   '/test-cases/$id': typeof AuthenticatedTestCasesIdRoute
@@ -170,7 +170,7 @@ export interface FileRoutesByTo {
   '/lead-prompts/$id': typeof AuthenticatedLeadPromptsIdRoute
   '/personas/$id': typeof AuthenticatedPersonasIdRoute
   '/prompts/$id': typeof AuthenticatedPromptsIdRoute
-  '/runs/$id': typeof AuthenticatedRunsIdRouteWithChildren
+  '/runs/$id': typeof AuthenticatedRunsIdRoute
   '/runs/new': typeof AuthenticatedRunsNewRoute
   '/seed-conversations/$id': typeof AuthenticatedSeedConversationsIdRoute
   '/test-cases/$id': typeof AuthenticatedTestCasesIdRoute
@@ -193,7 +193,7 @@ export interface FileRoutesById {
   '/_authenticated/lead-prompts/$id': typeof AuthenticatedLeadPromptsIdRoute
   '/_authenticated/personas/$id': typeof AuthenticatedPersonasIdRoute
   '/_authenticated/prompts/$id': typeof AuthenticatedPromptsIdRoute
-  '/_authenticated/runs/$id': typeof AuthenticatedRunsIdRouteWithChildren
+  '/_authenticated/runs/$id': typeof AuthenticatedRunsIdRoute
   '/_authenticated/runs/new': typeof AuthenticatedRunsNewRoute
   '/_authenticated/seed-conversations/$id': typeof AuthenticatedSeedConversationsIdRoute
   '/_authenticated/test-cases/$id': typeof AuthenticatedTestCasesIdRoute
@@ -204,7 +204,7 @@ export interface FileRoutesById {
   '/_authenticated/runs/': typeof AuthenticatedRunsIndexRoute
   '/_authenticated/seed-conversations/': typeof AuthenticatedSeedConversationsIndexRoute
   '/_authenticated/test-cases/': typeof AuthenticatedTestCasesIndexRoute
-  '/_authenticated/runs/$id/conversations/$convId': typeof AuthenticatedRunsIdConversationsConvIdRoute
+  '/_authenticated/runs/$id_/conversations/$convId': typeof AuthenticatedRunsIdConversationsConvIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -270,7 +270,7 @@ export interface FileRouteTypes {
     | '/_authenticated/runs/'
     | '/_authenticated/seed-conversations/'
     | '/_authenticated/test-cases/'
-    | '/_authenticated/runs/$id/conversations/$convId'
+    | '/_authenticated/runs/$id_/conversations/$convId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -414,27 +414,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedJudgePromptsIdRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/runs/$id/conversations/$convId': {
-      id: '/_authenticated/runs/$id/conversations/$convId'
-      path: '/conversations/$convId'
+    '/_authenticated/runs/$id_/conversations/$convId': {
+      id: '/_authenticated/runs/$id_/conversations/$convId'
+      path: '/runs/$id/conversations/$convId'
       fullPath: '/runs/$id/conversations/$convId'
       preLoaderRoute: typeof AuthenticatedRunsIdConversationsConvIdRouteImport
-      parentRoute: typeof AuthenticatedRunsIdRoute
+      parentRoute: typeof AuthenticatedRoute
     }
   }
 }
-
-interface AuthenticatedRunsIdRouteChildren {
-  AuthenticatedRunsIdConversationsConvIdRoute: typeof AuthenticatedRunsIdConversationsConvIdRoute
-}
-
-const AuthenticatedRunsIdRouteChildren: AuthenticatedRunsIdRouteChildren = {
-  AuthenticatedRunsIdConversationsConvIdRoute:
-    AuthenticatedRunsIdConversationsConvIdRoute,
-}
-
-const AuthenticatedRunsIdRouteWithChildren =
-  AuthenticatedRunsIdRoute._addFileChildren(AuthenticatedRunsIdRouteChildren)
 
 interface AuthenticatedRouteChildren {
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
@@ -442,7 +430,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedLeadPromptsIdRoute: typeof AuthenticatedLeadPromptsIdRoute
   AuthenticatedPersonasIdRoute: typeof AuthenticatedPersonasIdRoute
   AuthenticatedPromptsIdRoute: typeof AuthenticatedPromptsIdRoute
-  AuthenticatedRunsIdRoute: typeof AuthenticatedRunsIdRouteWithChildren
+  AuthenticatedRunsIdRoute: typeof AuthenticatedRunsIdRoute
   AuthenticatedRunsNewRoute: typeof AuthenticatedRunsNewRoute
   AuthenticatedSeedConversationsIdRoute: typeof AuthenticatedSeedConversationsIdRoute
   AuthenticatedTestCasesIdRoute: typeof AuthenticatedTestCasesIdRoute
@@ -453,6 +441,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedRunsIndexRoute: typeof AuthenticatedRunsIndexRoute
   AuthenticatedSeedConversationsIndexRoute: typeof AuthenticatedSeedConversationsIndexRoute
   AuthenticatedTestCasesIndexRoute: typeof AuthenticatedTestCasesIndexRoute
+  AuthenticatedRunsIdConversationsConvIdRoute: typeof AuthenticatedRunsIdConversationsConvIdRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -461,7 +450,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedLeadPromptsIdRoute: AuthenticatedLeadPromptsIdRoute,
   AuthenticatedPersonasIdRoute: AuthenticatedPersonasIdRoute,
   AuthenticatedPromptsIdRoute: AuthenticatedPromptsIdRoute,
-  AuthenticatedRunsIdRoute: AuthenticatedRunsIdRouteWithChildren,
+  AuthenticatedRunsIdRoute: AuthenticatedRunsIdRoute,
   AuthenticatedRunsNewRoute: AuthenticatedRunsNewRoute,
   AuthenticatedSeedConversationsIdRoute: AuthenticatedSeedConversationsIdRoute,
   AuthenticatedTestCasesIdRoute: AuthenticatedTestCasesIdRoute,
@@ -473,6 +462,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedSeedConversationsIndexRoute:
     AuthenticatedSeedConversationsIndexRoute,
   AuthenticatedTestCasesIndexRoute: AuthenticatedTestCasesIndexRoute,
+  AuthenticatedRunsIdConversationsConvIdRoute:
+    AuthenticatedRunsIdConversationsConvIdRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

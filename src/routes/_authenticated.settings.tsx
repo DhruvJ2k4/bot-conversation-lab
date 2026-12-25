@@ -126,7 +126,7 @@ function SettingsPage() {
           {KEYS.map((k) => {
             const stored = form[k];
             return (
-              <div key={k} className="grid grid-cols-[120px,1fr] items-center gap-3">
+              <div key={k} className="grid grid-cols-[120px_1fr] items-center gap-3">
                 <Label className="text-sm">{KEY_LABELS[k]}</Label>
                 {stored ? (
                   <div className="flex items-center gap-2">
