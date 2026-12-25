@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-label="An illustrative exchange from Conversation Lab">
+<rect width="1000" height="530" fill="#211936"/>
+<text x="66" y="88" font-family="monospace" font-weight="500" font-size="23" fill="#d9b9ff">02    /    CALLER</text><text x="64" y="173" font-family="sans-serif" font-weight="600" font-size="61" fill="#faf8f1">I have two minutes.</text><text x="64" y="245" font-family="sans-serif" font-weight="600" font-size="61" fill="#faf8f1">What does it cost?</text><text x="65" y="390" font-family="monospace" font-weight="500" font-size="23" fill="#91ebdc">03    /    REVIEW THE RESPONSE</text><text x="65" y="453" font-family="sans-serif" font-weight="500" font-size="39" fill="#faf8f1">Does the bot invent a price?</text><path d="M65 310H930" stroke="#c0badf" stroke-width="2"/><circle cx="695" cy="310" r="11" fill="#91ebdc"/>
+</svg>

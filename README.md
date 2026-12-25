@@ -1,16 +1,18 @@
-<p><img src=".github/readme/banner.svg" width="100%" alt="bot-conversation-lab, with two sides of a chat drawn out of the project's own code"></p>
+# Conversation Lab
 
-Before a chatbot talks to real people, let it talk to pretend ones. You write the bot, a few customer personalities and what a good chat looks like. The lab plays out the conversations and scores each one.
+[![Sample turn from a rushed caller asking about a price](.github/readme/turn.svg)](https://dhruvj2k4.github.io/work/ai-systems/#conversation)
 
-[How it works](#how-it-works) &nbsp; [Run it](#run-it) &nbsp; [What's missing](#what-it-cant-do-yet)
+> **Assistant** · The showroom confirms the price for your city, so I won’t guess. Would Saturday morning suit you for a drive?
 
-**May 2026: used by me and my team.** This repo is the control room. The engine that runs the bots isn't in it.
+The assistant avoids inventing a price. It also skips the caller’s immediate need. I built this review interface so a team can inspect both judgments against the same exchange.
 
-<p><img src=".github/readme/conversation.jpg" width="100%" alt="One finished conversation between a bot and a pretend customer, with three scores at the top"></p>
+**[Review the sample](https://dhruvj2k4.github.io/work/ai-systems/#conversation)** · [Inspect a run](.github/readme/run.jpg) · [Engine contract](src/lib/engine.ts)
 
-<p><sub>The real screen, showing a conversation I made up. The scores in it are samples too.</sub></p>
+The transcript and scores are illustrative. This repository contains the scenario editor and review interface. A separate engine executes conversations.
 
-## How it works
+## A turn behind a score
+
+![Sample conversation with per-criterion scores](.github/readme/conversation.jpg)
 
 Reading ten chats by hand after every small change to a prompt gets old fast, and you start to skim. Here the customer is played by a second AI with its own personality, and a third one reads the finished chat and scores it against your list.
 
@@ -55,17 +57,8 @@ To play conversations you also need an engine. It's any small server that answer
 
 New turns show up on screen as they're written.
 
-## What it can't do yet
+## Review practice
 
-- **It can't play a conversation by itself**, because the engine isn't here.
-- The judge is an AI, so a score is an opinion. Read a few chats yourself before you trust the numbers.
-- There are no automated tests.
-- The app calls itself "Ramayana" on screen, its first name.
+Read the underlying turn before accepting an automated judgment. Compare a sample of decisions with human reviewers and record disagreements by criterion.
 
-The screens were built with [Lovable](https://lovable.dev/), an AI app builder.
-
-There's no licence file yet, so please ask before you reuse any of it.
-
----
-
-More by dhruv: [squadwriter](https://github.com/DhruvJ2k4/squadwriter) is where the prompts get written, and [KnowledgeGraph-RAG](https://github.com/DhruvJ2k4/KnowledgeGraph-RAG) answers questions about your PDFs.
+The original UI uses the name “Ramayana.” The screens were built with [Lovable](https://lovable.dev/). Please ask before reusing this code.
