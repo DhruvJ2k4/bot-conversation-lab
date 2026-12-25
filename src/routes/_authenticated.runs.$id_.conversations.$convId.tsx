@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { fmtDate } from "@/lib/app";
 
-export const Route = createFileRoute("/_authenticated/runs/$id/conversations/$convId")({ component: ConvView });
+export const Route = createFileRoute("/_authenticated/runs/$id_/conversations/$convId")({ component: ConvView });
 
 type Turn = { id: number; turn_index: number; speaker: "bot" | "lead" | "system"; content: string; latency_ms: number | null; created_at: string; raw_output: unknown; metadata: unknown };
 type Score = { factor: string; score: number; rationale: string | null };
@@ -43,7 +43,7 @@ function ConvView() {
         <div className="mt-1 font-mono text-xs text-muted-foreground">{conv.status} · {conv.turn_count} turns · ${Number(conv.total_cost_usd ?? 0).toFixed(4)}</div>
       </header>
 
-      <div className="grid grid-cols-[1fr,1fr,1fr] gap-px bg-border">
+      <div className="grid grid-cols-[1fr_1fr_1fr] gap-px bg-border">
         <ColHeader label="BOT" />
         <ColHeader label="LEAD" />
         <ColHeader label="SYSTEM" />

@@ -74,7 +74,7 @@ function Edit() {
       </div>
 
       {isPC && (
-        <div className="grid grid-cols-[200px,1fr,1fr] gap-3 border-t pt-4">
+        <div className="grid grid-cols-[200px_1fr_1fr] gap-3 border-t pt-4">
           <div>
             <div className="mb-2 flex items-center justify-between"><Label className="text-xs">Sections</Label>
               <button className="text-xs text-primary hover:underline" onClick={() => {
