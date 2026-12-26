@@ -2,13 +2,15 @@
 
 I built a **two-agent harness to test how a voice agent handles a call**. One agent plays the caller. The other takes the call. A separate judge evaluates the conversation against a rubric and explains each score.
 
-[![The caller changes Thursday to Friday. Compare the spoken confirmation with the booking tool’s input.](.github/readme/booking.jpg)](https://dhruvj2k4.github.io/work/conversation-lab/)
+[![A hesitant lead asks for Monday. The agent explains the deadline and asks for consent.](.github/readme/booking.jpg)](https://dhruvj2k4.github.io/work/conversation-lab/)
 
 **[Replay the call](https://dhruvj2k4.github.io/work/conversation-lab/)** · [Inspect a run](.github/readme/run.jpg) · [Engine contract](src/lib/engine.ts)
 
-## “Actually, Friday.”
+## The offer ends on Friday
 
-In the scripted example, both runs say Friday. Only one sends Friday to the calendar. Change the caller’s request to Monday and compare the two tool calls. The distinction matters to the person who would have to fix the booking.
+[Try four leads](https://dhruvj2k4.github.io/work/conversation-lab/#conversation). The first is ready to book. Another asks about Monday. A third is in a meeting, and the fourth asks never to be called again.
+
+A short explanation of the deadline can help the second person. The third needs a callback. For the last person, I’d check that the system actually recorded the opt-out. Each example pairs the disposition with one of the judge’s criteria.
 
 This repository contains the scenario editor and review client. A separate service runs the conversations. The client tracks turn order, speakers, per-turn latency when supplied, the judge’s rationale and the raw output. The portfolio examples use illustrative exchanges and judgments.
 
@@ -18,7 +20,7 @@ This repository contains the scenario editor and review client. A separate servi
 
 > **Assistant** · The showroom confirms the price for your city, so I won’t guess. Would Saturday morning suit you for a drive?
 
-The answer avoids inventing a price. The caller still has two minutes and needs a quote. [Review accuracy and usefulness separately](https://dhruvj2k4.github.io/work/conversation-lab/#conversation).
+The answer avoids inventing a price. The caller still has two minutes and needs a quote. I score factual accuracy and usefulness separately so I can see which one needs attention.
 
 ## A turn behind a score
 
