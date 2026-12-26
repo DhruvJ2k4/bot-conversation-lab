@@ -1,20 +1,30 @@
 # Conversation Lab
 
-[![Sample turn from a rushed caller asking about a price](.github/readme/turn.svg)](https://dhruvj2k4.github.io/work/ai-systems/#conversation)
+I built a **two-agent harness to test how a voice agent handles a call**. One agent plays the caller. The other takes the call. A separate judge evaluates the conversation against a rubric and explains each score.
+
+[![The caller changes Thursday to Friday. Compare the spoken confirmation with the booking tool’s input.](.github/readme/booking.jpg)](https://dhruvj2k4.github.io/work/conversation-lab/)
+
+**[Replay the call](https://dhruvj2k4.github.io/work/conversation-lab/)** · [Inspect a run](.github/readme/run.jpg) · [Engine contract](src/lib/engine.ts)
+
+## “Actually, Friday.”
+
+In the scripted example, both runs say Friday. Only one sends Friday to the calendar. Change the caller’s request to Monday and compare the two tool calls. The distinction matters to the person who would have to fix the booking.
+
+This repository contains the scenario editor and review client. A separate service runs the conversations. The client tracks turn order, speakers, per-turn latency when supplied, the judge’s rationale and the raw output. The portfolio examples use illustrative exchanges and judgments.
+
+## A second test for the same reply
+
+[![Sample turn from a caller who has two minutes to get a quote](.github/readme/turn.svg)](https://dhruvj2k4.github.io/work/conversation-lab/#conversation)
 
 > **Assistant** · The showroom confirms the price for your city, so I won’t guess. Would Saturday morning suit you for a drive?
 
-The assistant avoids inventing a price. It also skips the caller’s immediate need. I built this review interface so a team can inspect both judgments against the same exchange.
-
-**[Review the sample](https://dhruvj2k4.github.io/work/ai-systems/#conversation)** · [Inspect a run](.github/readme/run.jpg) · [Engine contract](src/lib/engine.ts)
-
-The transcript and scores are illustrative. This repository contains the scenario editor and review interface. A separate engine executes conversations.
+The answer avoids inventing a price. The caller still has two minutes and needs a quote. [Review accuracy and usefulness separately](https://dhruvj2k4.github.io/work/conversation-lab/#conversation).
 
 ## A turn behind a score
 
 ![Sample conversation with per-criterion scores](.github/readme/conversation.jpg)
 
-Reading ten chats by hand after every small change to a prompt gets old fast, and you start to skim. Here the customer is played by a second AI with its own personality, and a third one reads the finished chat and scores it against your list.
+I can hold the persona, seed and test case steady, then compare the results across agent versions. When a score changes, I can open the conversation that produced it.
 
 <p><img src=".github/readme/how.svg" width="100%" alt="A bot prompt, a customer prompt with a persona and test case, and a judge prompt go in. The engine runs a full conversation and returns a score per factor with the judge's reason"></p>
 
